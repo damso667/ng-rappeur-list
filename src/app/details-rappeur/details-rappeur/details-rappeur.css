@@ -1,0 +1,12 @@
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: inset 20px 4px 30px 19px rgba(17, 15, 15, 0.1)!important;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+a{
+    cursor: pointer !important;
+}

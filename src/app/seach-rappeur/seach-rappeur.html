@@ -1,0 +1,27 @@
+<div class="d-flex justify-content-center mt-5">
+  <div class="card search-card border-0 shadow-sm">
+
+    <div class="card-body px-4 py-3">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Rechercher un rappeur"
+        #searchInput
+        (keyup)="search(searchInput.value)"
+      />
+      <div class="search-underline"></div>
+    </div>
+
+    <!-- Résultats -->
+    <div class="list-group list-group-flush">
+      <a
+        class="list-group-item list-group-item-action"
+        *ngFor="let rappeur of rappeur$ | async"
+        (click)="goTORap(rappeur)"
+      >
+        {{ rappeur.name }}
+      </a>
+    </div>
+
+  </div>
+</div>

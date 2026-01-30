@@ -1,0 +1,135 @@
+<div class="container py-5">
+
+  <div class="card shadow-sm border-0 rounded-4 p-4">
+
+
+
+    <form (ngSubmit)="onSubmitForm()" *ngIf="rappeur" #rappeurForm="ngForm">
+
+      <!-- Nom -->
+      <div class="mb-4">
+        <label class="form-label text-muted">Nom</label>
+        <input
+          type="text"
+          class="form-control border-0 border-bottom rounded-0 shadow-none"
+          [(ngModel)]="rappeur.name"
+          name="name"
+          required
+          pattern="^[a-zA-Zàéè]{1,25}$"
+          #name="ngModel"
+          [class.is-invalid]="name.invalid && name.touched"
+        />
+        <div class="invalid-feedback" *ngIf="name.invalid && name.touched">
+          <div *ngIf="name.errors?.['required']">Le nom est requis.</div>
+          <div *ngIf="name.errors?.['minlength']">Le nom doit contenir au moins 3 caractères.</div>
+        </div>
+      </div>
+
+      <!--photo-->
+      <div class="mb-4" *ngIf="addSubmit">
+        <label class="form-label text-muted">Photo Url:</label>
+        <input
+          type="url"
+          class="form-control border-0 border-bottom rounded-0 shadow-none"
+          [(ngModel)]="rappeur.picture"
+          name="picture"
+          required
+          #picture="ngModel"
+          [class.is-invalid]="picture.invalid && picture.touched"
+        />
+        <div class="invalid-feedback" *ngIf="name.invalid && name.touched">
+          <div *ngIf="name.errors?.['required']">Le nom est requis.</div>
+          <div *ngIf="name.errors?.['minlength']">Le nom doit contenir au moins 3 caractères.</div>
+        </div>
+      </div>
+
+      <!-- Points de vie -->
+      <div class="mb-4">
+        <label class="form-label text-muted">Points de vie</label>
+        <input
+          type="number"
+          class="form-control border-0 border-bottom rounded-0 shadow-none"
+          [(ngModel)]="rappeur.hp"
+          name="hp"
+          required
+          min="1"
+          max="999"
+          #hp="ngModel"
+          [class.is-invalid]="hp.invalid && hp.touched"
+        />
+        <div class="invalid-feedback" *ngIf="hp.invalid && hp.touched">
+          <div *ngIf="hp.errors?.['required']">Les points de vie sont requis.</div>
+          <div *ngIf="hp.errors?.['min']">Les points de vie doivent être au moins 1.</div>
+          <div *ngIf="hp.errors?.['max']">Les points de vie ne peuvent pas dépasser 999.</div>
+        </div>
+      </div>
+
+      <!-- Dégâts -->    
+      <div class="mb-4">
+        <label class="form-label text-muted">Dégâts</label>
+        <input
+          type="number"
+          class="form-control border-0 border-bottom rounded-0 shadow-none"
+          [(ngModel)]="rappeur.cp"
+          name="cp"
+          required
+          min="1"
+          max="999"
+          pattern="[1-9]{1,2}$"
+
+          #cp="ngModel"
+          [class.is-invalid]="cp.invalid && cp.touched"
+        />
+        <div class="invalid-feedback" *ngIf="cp.invalid && cp.touched">
+          <div *ngIf="cp.errors?.['required']">Les dégâts sont requis.</div>
+          <div *ngIf="cp.errors?.['min']">Les dégâts doivent être au moins 1.</div>
+          <div *ngIf="cp.errors?.['max']">Les dégâts ne peuvent pas dépasser 999.</div>
+        </div>
+      </div>
+
+      <!-- Types -->
+      <div class="mb-4">
+        <label class="form-label text-muted d-block mb-3">Types</label>
+
+        <div class="row">
+
+          <div *ngFor="let t of type" class="col-md-4 mb-2">
+    
+            <div class="form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                [id]="t"
+                [checked]="hasType(t)"
+                (change)="selectType($event, t)"
+                [disabled]="!isdisable(t)"
+              />
+
+              <label
+                class="form-check-label {{ t | rappeurTypeColor }}"
+                [for]="t"
+              >
+                {{ t }}
+              </label>
+            </div>
+
+          </div>
+
+        </div>
+        <div class="invalid-feedback d-block" *ngIf="rappeur.types.length === 0 && rappeurForm.submitted">
+          Au moins un type doit être sélectionné.
+        </div>
+      </div>
+
+      <!-- Bouton envoyer -->
+      <div class="text-end mt-4">
+        <button type="submit" class="btn btn-success rounded-pill px-4" [disabled]="rappeurForm.invalid || rappeur.types.length === 0">
+          Enregistrer
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

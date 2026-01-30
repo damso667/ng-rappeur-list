@@ -1,0 +1,100 @@
+<div *ngIf="rapeur" class="container py-5">
+   
+  <!-- Nom en haut -->
+  <h1 class="text-center fw-bold mb-4">
+    {{ rapeur.name }}
+  </h1>
+
+  <div class="card shadow-sm border-0 rounded-4 p-4">
+
+    <div class="row align-items-center">
+
+      <!-- Image -->
+      <div class="col-md-4 text-center">
+        <img
+          [src]="rapeur.picture"
+          [alt]="rapeur.name"
+          class="img-fluid rounded"
+          style="max-height: 200px"
+        />
+      </div>
+
+      <!-- Détails -->
+      <div class="col-md-8">
+        <table class="table table-borderless mb-0">
+          <tbody>
+            <tr>
+              <th class="text-muted">Nom</th>
+              <td>{{ rapeur.name }}</td>
+            </tr>
+
+            <tr>
+              <th class="text-muted">Points de vie</th>
+              <td>{{ rapeur.hp }}</td>
+            </tr>
+
+            <tr>
+              <th class="text-muted">Puissance</th>
+              <td>{{ rapeur.cp }}</td>
+            </tr>
+
+
+
+            <tr>
+              <th class="text-muted">Types</th>
+              <td>
+                <span
+                  *ngFor="let type of rapeur.types"
+                  class="badge rounded-pill me-2 {{ type | rappeurTypeColor }}"
+                >
+                  {{ type }}
+                </span>
+              </td>
+            </tr>
+
+            <tr>
+              <th class="text-muted">Date de création</th>
+              <td>{{ rapeur.created | date:'dd/MM/yyyy' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Bouton retour -->
+    <div class="mt-4">
+      <a
+        (click)="goToRap()"
+        class="text-decoration-none fw-semibold text-warning"
+      >
+        ← RETOUR
+      </a>
+    </div>
+
+        <div class="mt-4">
+      <a
+        (click)="EditRappeur(rapeur)"
+        class="text-decoration-none fw-semibold text-warning"
+      >
+        EDITER LE RAPPEUR
+      </a>
+
+  
+    </div>
+
+    <div class="mt-4">
+      <a
+        (click)="deleteRappeur(rapeur)"
+        class="text-decoration-none fw-semibold text-warning"
+      >
+        SUPPRIMER
+      </a>
+    </div>
+             
+  
+
+  </div>
+</div>
+<div *ngIf="!rapeur" class="container py-5">
+   <app-loader></app-loader>
+  </div>

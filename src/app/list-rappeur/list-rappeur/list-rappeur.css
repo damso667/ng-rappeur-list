@@ -1,0 +1,12 @@
+.add-rapper-btn {
+  position: fixed;   /* Reste fixe au scroll */
+  top: 20px;         /* Distance du haut */
+  left: 20px;        /* Distance de la gauche */
+  width: 60px;
+  height: 60px;
+  z-index: 1050;     /* Reste au-dessus des cartes */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}

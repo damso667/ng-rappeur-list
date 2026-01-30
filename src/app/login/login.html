@@ -1,0 +1,62 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h3 class="card-title text-center mb-4">Connexion</h3>
+
+          <div *ngIf="message" 
+               class="alert" 
+               [ngClass]="authService.isLoggin ? 'alert-success' : 'alert-danger'" 
+               role="alert">
+            {{ message }}
+          </div>
+
+          <ng-container *ngIf="!authService.isLoggin; else loggedIn">
+            <form (ngSubmit)="login()">
+              <div class="mb-3">
+                <label for="username" class="form-label">Nom d'utilisateur</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="username" 
+                  name="username"
+                  [(ngModel)]="name" 
+                  required>
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label">Mot de passe</label>
+                <input 
+                  type="password" 
+                  class="form-control" 
+                  id="password" 
+                  name="password"
+                  [(ngModel)]="password" 
+                  required>
+              </div>
+
+              <div class="d-grid shadow-sm">
+                <button type="submit" class="btn btn-primary" [disabled]="!name || !password">
+                  Se connecter
+                </button>
+              </div>
+            </form>
+          </ng-container>
+
+          <ng-template #loggedIn>
+            <div class="text-center">
+              <p class="mb-4">Vous êtes actuellement connecté.</p>
+              <div class="d-grid">
+                <button (click)="logout()" class="btn btn-outline-danger">
+                  Se déconnecter
+                </button>
+              </div>
+            </div>
+          </ng-template>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

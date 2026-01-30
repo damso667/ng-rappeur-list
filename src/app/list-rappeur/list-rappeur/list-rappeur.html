@@ -1,0 +1,57 @@
+
+<button 
+  class="btn btn-primary rounded-circle shadow-lg add-rapper-btn"
+  aria-label="Ajouter un rappeur"
+  (click)="goToAddRappeur()"
+>
+  <i class="bi bi-plus-lg fs-4"></i>
+</button>
+
+
+<div class="container mt-5">
+  <app-seach-rappeur></app-seach-rappeur>
+  <br><br><br>
+  <div class="row row-cols-1 row-cols-md-3 g-4" >
+   
+    <!--cas ou il ya chargement des données -->
+  <div *ngIf="!RappeurList" class="container py-5">
+   <app-loader></app-loader>
+  </div>
+    
+    
+    <div class="col" *ngFor="let rappeur of RappeurList">
+      <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden" appBorderCard ="">
+        
+        <div style="height: 250px; overflow: hidden;">
+          <img [src]="rappeur.picture" 
+               class="card-img-top w-100 h-100" 
+               style="object-fit: cover;" 
+               [alt]="rappeur.name">
+        </div>
+        
+        <div class="card-body p-4 text-center">
+          <h5 class="card-title fw-bold text-dark mb-2 text-uppercase">{{rappeur.name}}</h5>
+          
+          <p class="card-text text-muted mb-4">
+            <span *ngFor="let type of rappeur.types" class="  {{type | rappeurTypeColor}}">{{ type}}</span>
+          </p>
+          <p><small>{{rappeur.created | date}}</small></p>
+   
+          
+          <button class="btn btn-primary rounded-pill w-100 py-2 shadow-sm" (click)="goTORap(rappeur.id)">
+            <i class="bi bi-person-fill me-2"></i>Voir la fiche
+          </button>
+        </div>
+
+      </div>
+    </div>
+  
+  </div>
+</div>
+
+   
+
+
+
+
+
